@@ -49,7 +49,7 @@ O arquivo `jurisprudencia.db` **não está neste repositório** (tem cerca de 80
   py -3.11 criar_banco.py
   py -3.11 coletar_massa.py
   ```
-  A coleta consulta o portal do TJRS (15 termos, 25 páginas por termo) e leva bastante tempo. Como o portal devolve as decisões mais recentes primeiro, a base gerada hoje **não será idêntica** à usada no artigo.
+  O script traz uma lista de 15 termos, com 25 páginas por termo (até 3.750 decisões), e leva bastante tempo. A base do artigo (9.478 decisões) foi obtida em três coletas principais, em 26 e 27/05/2026, com mais páginas do que uma única execução do script; por isso, e porque o portal devolve primeiro as decisões mais recentes, a base gerada hoje **não será idêntica** à usada no artigo.
 
 ## Executando
 
@@ -85,7 +85,8 @@ A API e o frontend foram feitos para uso local: o CORS está liberado para qualq
 | `regerar_embeddings.py` | Regera todos os embeddings com vetores normalizados (rodar com a API parada) |
 | `medir_tokens.py` | Mede o tamanho das ementas em tokens do BERTimbau (truncamento em 512) |
 | `medir_tempos.py` | Mede os tempos de busca e de refinamento |
-| `comparar_modos.py` | Julgamento cego dos modos semântico, léxico e híbrido (gera a lista para julgar e calcula a precisão@5), sem uso do LLM |
+| `comparar_modos.py` | Avaliação cega dos modos semântico, léxico e híbrido e do refinamento repetido: gera `julgar.md` (nota de 0 a 2 por decisão, ementa completa) e calcula precisão@5 e MRR, sem uso do LLM |
+| `avaliar_refinamento.py` | Repete o refinamento conversacional com respostas fixas e registra perguntas, consulta reformulada e resultados em `registro_refinamento.json` (usa a API paga) |
 | `testes_objetivos.py` | Teste objetivo sem LLM: sobreposição entre busca semântica, léxica e híbrida (gera `resultado_objetivo.md` e `.csv`) |
 | `Figuras/` | Figuras usadas no artigo |
 
