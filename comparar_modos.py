@@ -141,13 +141,16 @@ def gerar():
 def ler_notas():
     texto = open(ARQ_MD, encoding="utf-8").read()
     partes = re.split(r"^### (\d+\.\d+)\s*$", texto, flags=re.M)
-    notas, duvidas = {}, []
+    notas, duvidas, comentarios = {}, [], {}
     for rot, corpo in zip(partes[1::2], partes[2::2]):
-        m = re.search(r"^Nota do julgador:[ \t]*([012])?[ \t]*(\?)?[ \t]*$", corpo, re.M)
+        # aceita comentario do julgador depois da nota (ex.: "2? nao ficou comprovado o pagamento")
+        m = re.search(r"^Nota do julgador:[ \t]*([012])?[ \t]*(\?)?[ \t]*(.*)$", corpo, re.M)
         notas[rot] = int(m.group(1)) if (m and m.group(1)) else None
         if m and m.group(2):
             duvidas.append(rot)
-    return notas, duvidas
+        if m and m.group(3).strip():
+            comentarios[rot] = m.group(3).strip()
+    return notas, duvidas, comentarios
 
 
 def metricas(ordem):
@@ -159,7 +162,7 @@ def metricas(ordem):
 
 
 def calcular():
-    notas, duvidas = ler_notas()
+    notas, duvidas, comentarios = ler_notas()
     gab = json.load(open(ARQ_GAB, encoding="utf-8"))
     faltam = [r for g in gab for r in g["rotulos"] if notas.get(r) is None]
     if faltam:
@@ -211,7 +214,9 @@ def calcular():
         saida.append(f"- Consulta {i}: sem∩lex={len(m['semantico'] & m['lexico'])}, "
                      f"sem∩hib={len(m['semantico'] & m['hibrido'])}, lex∩hib={len(m['lexico'] & m['hibrido'])}")
     if duvidas:
-        saida += ["", f"## Decisões marcadas com dúvida\n", ", ".join(duvidas)]
+        saida += ["", "## Decisões marcadas com dúvida\n", ", ".join(duvidas)]
+    if comentarios:
+        saida += ["", "## Comentários do julgador\n"] + [f"- {r} (nota {notas[r]}): {c}" for r, c in comentarios.items()]
     texto = "\n".join(saida)
     print(texto)
     open(ARQ_RES, "w", encoding="utf-8").write(texto)

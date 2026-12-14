@@ -92,7 +92,7 @@ A API e o frontend foram feitos para uso local: o CORS está liberado para qualq
 
 ## Limitações conhecidas
 
-- A avaliação do sistema é qualitativa e de pequena escala; o teste objetivo mede apenas a sobreposição entre as buscas, não há métricas formais de recuperação (precisão, MRR).
+- A avaliação de relevância é de pequena escala: 5 consultas, 1 avaliadora (sem medida de concordância) e métricas simples (P@5 e MRR, em `resultado_modos.md`); não há MAP nem NDCG. Nessa amostra a busca léxica teve a maior P@5 estrita média (0,80), contra 0,68 do híbrido e 0,48 do semântico. O refinamento foi repetido 3 vezes em uma única consulta (`registro_refinamento.json`).
 - 80,5% das ementas excedem o limite de 512 tokens do modelo e são truncadas na vetorização.
 - A base é predominantemente cível e concentrada em decisões de 2026.
 - O refinamento depende de uma API paga e é mais lento que a busca direta.

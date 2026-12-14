@@ -1,0 +1,62 @@
+[
+ {
+  "execucao": 1,
+  "data_hora": "2026-12-11T08:58:37",
+  "modelo": "claude-sonnet-4-6",
+  "consulta_original": "negativação indevida por dívida já paga",
+  "perguntas": [
+   "1. O consumidor já tentou resolver extrajudicialmente com o credor antes da negativação ser mantida indevidamente?",
+   "2. Busca precedentes para embasar pedido de danos morais ou para questionar a validade da negativação em si?"
+  ],
+  "resposta1": "Sim, o cliente tem o comprovante de pagamento da dívida e o credor não o notificou antes de negativar.",
+  "resposta2": "Quero embasar um pedido de danos morais, além da exclusão do nome do cadastro.",
+  "consulta_reformulada": "\"Ação de danos morais e exclusão de negativação indevida em cadastro de inadimplentes por dívida já quitada, com comprovante de pagamento, sem prévia notificação ao devedor pelo credor.\"",
+  "processos": [
+   "50073438520248210025",
+   "50015514220248212001",
+   "50031647220258210058",
+   "50100471020248210013",
+   "50131751320258210010"
+  ]
+ },
+ {
+  "execucao": 2,
+  "data_hora": "2026-12-11T08:58:47",
+  "modelo": "claude-sonnet-4-6",
+  "consulta_original": "negativação indevida por dívida já paga",
+  "perguntas": [
+   "1. O profissional busca jurisprudência para fundamentar pedido de danos morais ou para discutir a responsabilidade civil da instituição/credor pela negativação indevida?",
+   "2. A negativação ocorreu em órgão de proteção ao crédito (SPC/Serasa) ou trata-se de protesto indevido de título?"
+  ],
+  "resposta1": "Sim, o cliente tem o comprovante de pagamento da dívida e o credor não o notificou antes de negativar.",
+  "resposta2": "Quero embasar um pedido de danos morais, além da exclusão do nome do cadastro.",
+  "consulta_reformulada": "\"Negativação indevida de consumidor em cadastro de inadimplentes por dívida já quitada, com comprovante de pagamento e ausência de notificação prévia pelo credor, gerando pedido de danos morais e exclusão do registro.\"",
+  "processos": [
+   "50073438520248210025",
+   "50057468720238210002",
+   "50066182920238213001",
+   "50100471020248210013",
+   "50031647220258210058"
+  ]
+ },
+ {
+  "execucao": 3,
+  "data_hora": "2026-12-11T08:58:52",
+  "modelo": "claude-sonnet-4-6",
+  "consulta_original": "negativação indevida por dívida já paga",
+  "perguntas": [
+   "1. O profissional busca precedentes para qual finalidade: embasar pedido de danos morais, contestar a negativação administrativamente ou questionar a responsabilidade da instituição credora?",
+   "2. A negativação ocorreu após comprovante de pagamento já apresentado ao credor, ou o pagamento ainda não foi formalmente comunicado à entidade responsável pelo registro?"
+  ],
+  "resposta1": "Sim, o cliente tem o comprovante de pagamento da dívida e o credor não o notificou antes de negativar.",
+  "resposta2": "Quero embasar um pedido de danos morais, além da exclusão do nome do cadastro.",
+  "consulta_reformulada": "\"Negativação indevida de consumidor em cadastro de inadimplentes por dívida já quitada, com comprovante de pagamento e ausência de notificação prévia pelo credor, para embasar pedido de danos morais e exclusão do nome do cadastro restritivo.\"",
+  "processos": [
+   "50066182920238213001",
+   "50057468720238210002",
+   "50073438520248210025",
+   "50031647220258210058",
+   "50100471020248210013"
+  ]
+ }
+]
